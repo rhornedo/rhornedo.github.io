@@ -1,0 +1,82 @@
+---
+import jobs from '../data/work.json'
+const topics = [
+  ['all', 'All work'],
+  ['ai', 'AI evaluation'],
+  ['data', 'Data & analytics'],
+  ['tools', 'Software & automation'],
+  ['lead', 'Leadership & delivery'],
+  ['energy', 'Energy'],
+]
+---
+
+<section id="work" class="frame block work">
+  <div class="index">
+    <h2>
+      Experience<span class="dot">.</span>
+    </h2>
+    <a href="#about">How I got here</a>
+  </div>
+  <div class="filters" aria-label="Explore experience by subject" role="group">
+    {topics.map(([id, title]) => (
+      <button data-topic={id} aria-pressed={id === 'all' ? 'true' : 'false'}>
+        {title}
+      </button>
+    ))}
+  </div>
+  <div class="workgrid">
+    <div class="employers" role="group" aria-label="Employers">
+      {jobs.map((job, i) => (
+        <button
+          type="button"
+          data-job={i}
+          aria-pressed={i === 2 ? 'true' : 'false'}
+          aria-controls={'job-' + i}
+        >
+          <b>{job.name}</b>
+          <span>{job.dates || 'Earlier'}</span>
+        </button>
+      ))}
+    </div>
+    <div class="jobArea">
+      <span class="sr" id="workState" role="status"></span>
+      {jobs.map((job, i) => (
+        <article class="job" id={'job-' + i} hidden={i !== 2}>
+          <div class="jobtitle">
+            <h3>{job.name}</h3>
+            <span>
+              {job.city}
+              {job.dates && ' · ' + job.dates}
+            </span>
+          </div>
+          <p class="roleline">{job.role}</p>
+          {job.name === 'Cohere' && (
+            <p class="progression">
+              I started as a Data Quality Specialist and was promoted to Senior, then Lead. My
+              technical internship ran alongside the senior role in 2023.
+            </p>
+          )}
+          <div class="stories">
+            {job.experience.map(([topics, title, description]) => (
+              <details data-subject={topics} class="workitem">
+                <summary>{title}</summary>
+                <p>{description}</p>
+              </details>
+            ))}
+          </div>
+          {job.name === 'Walmart' && (
+            <div id="sampleSlot">
+              <slot />
+            </div>
+          )}
+        </article>
+      ))}
+      <button class="expand" type="button" id="openAll">
+        Show all examples
+      </button>
+      <a id="viewLink" href="#work">
+        Link to this view
+      </a>
+    </div>
+  </div>
+</section>

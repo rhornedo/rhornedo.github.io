@@ -1,0 +1,378 @@
+---
+import projects from '../data/projects.json'
+import '../styles/story.css'
+import '../styles/dynamic.css'
+import Sun from '../components/Sun.astro'
+import Work from '../components/Work.astro'
+import claims from '../data/claims.json'
+const linkedin = 'https://www.linkedin.com/in/ricardohornedo/'
+const github = 'https://github.com/rhornedo'
+const illustrations = [
+  ['101', 'Mug', 'Yes', 'Yes'],
+  ['102', 'Flask', 'No', 'No'],
+  ['103', 'Lunch box', 'Yes', 'No'],
+  ['103', 'Lunch box', 'Yes', 'No'],
+  ['104', 'Bowl', 'Yes', 'Yes'],
+]
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ricardo Hornedo | Engineering, data and AI · Toronto</title>
+    <meta
+      name="description"
+      content="Ricardo Hornedo, industrial engineer in Toronto. AI evaluation and data quality work at Cohere, Walmart and Meta, plus independent projects in renewable energy."
+    />
+    <meta name="author" content="Ricardo Hornedo" />
+    <link rel="canonical" href="https://rhornedo.github.io/" />
+    <meta name="theme-color" content="#e6faf0" />
+  </head>
+  <body>
+    <a class="skip" href="#work">
+      Skip to work
+    </a>
+    <header id="top">
+      <div class="frame mast">
+        <a class="rh" href="#top" aria-label="Ricardo Hornedo, home">
+          RH<span>.</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#work">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href={github} class="gh">
+            GitHub ↗
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="ocean">
+        <div class="frame intro" aria-labelledby="name">
+          <div class="bio">
+            <div class="location">
+              Toronto, Canada <time id="clock"></time>
+            </div>
+            <h1 id="name">
+              Ricardo
+              <br />
+              Hornedo<span class="dot">.</span>
+            </h1>
+            <p>
+              I’m an industrial engineer. I’ve led data quality teams, built tools to evaluate AI
+              and worked on electricity planning in Latin America.
+            </p>
+            <div class="links">
+              <a class="cta" href="#work">
+                Explore my work
+              </a>
+              <a href={linkedin}>LinkedIn ↗</a>
+            </div>
+          </div>
+          <Sun />
+        </div>
+      </section>
+      <Work>
+        <details id="example">
+          <summary>See what one extra row does to a score</summary>
+          <div class="exampleBody">
+            <p>
+              Here’s a small example with made-up products and labels. One reviewer answered “Is it
+              dishwasher safe?” for four products. The reference file has the same answer twice for
+              the lunch box.
+            </p>
+            <fieldset>
+              <legend>How should we count the answers?</legend>
+              <label>
+                <input name="method" type="radio" value="raw" checked /> Every joined row
+              </label>
+              <label>
+                <input name="method" type="radio" value="unique" /> Once per decision
+              </label>
+            </fieldset>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Reviewer</th>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Match</th>
+                </tr>
+              </thead>
+              <tbody>
+                {illustrations.map(([id, item, answer, key], i) => (
+                  <tr
+                    data-id={id}
+                    data-match={answer === key ? 'yes' : 'no'}
+                    class:list={{ repeat: i === 3 }}
+                  >
+                    <td>
+                      {item}
+                      {i === 3 && <small> (copy)</small>}
+                    </td>
+                    <td>{answer}</td>
+                    <td>{key}</td>
+                    <td>{answer === key ? 'Yes' : 'No'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div class="score" aria-live="polite">
+              <strong id="rate">60%</strong>{' '}
+              <span id="reason">3 matches in 5 rows. The same mistake counts twice.</span>
+            </div>
+            <p>
+              Identical reference answers can be counted once. If the answers disagree, I’d set that
+              item aside for a second look. The example query also tracks missing references.
+            </p>
+            <a href="/score-review.sql" download="score-review.sql">
+              Download the SQLite example
+            </a>
+          </div>
+        </details>
+      </Work>
+      <section class="personal" id="projects">
+        <div class="frame block">
+          <div class="index">
+            <h2>
+              Personal projects<span class="dot">.</span>
+            </h2>
+            <span>Energy and data</span>
+          </div>
+          <p class="lead">
+            I worked in energy before I worked in AI. In my own time, I’m putting the two together.
+          </p>
+          <article class="entry">
+            <div class="byline">
+              <h3>Target Check</h3>
+              <div>Energy policy and model evaluation</div>
+              <span>Python, llama.cpp, JavaScript</span>
+              <div class="trial" data-pilot>
+                <h5>Review the 12 claims</h5>
+                <div class="runpick">
+                  <button id="short" aria-pressed="false">
+                    Short prompt
+                  </button>
+                  <button id="long" aria-pressed="true">
+                    Detailed
+                  </button>
+                </div>
+                <div class="matrix">
+                  {claims.map((r, i) => (
+                    <button
+                      data-brief={r.baseline}
+                      data-long={r.candidate}
+                      data-ref={r.reference}
+                      data-claim={r.prompt}
+                      aria-label={'Claim ' + (i + 1)}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
+                <div class="key">Teal = match · Red = error</div>
+                <p id="claimLine"></p>
+                <p id="resultLine"></p>
+              </div>
+            </div>
+            <div class="body">
+              <h4>Did Chile raise its target by 30 points?</h4>
+              <p>
+                Chile’s{' '}
+                <a href="https://www.energia.gob.cl/sites/default/files/energia_2050_-_politica_energetica_de_chile.pdf#page=111">
+                  2015 policy
+                </a>{' '}
+                set a minimum of 70% renewable electricity for 2050. The{' '}
+                <a href="https://www.energia.gob.cl/sites/default/files/documentos/pen_2050_-_actualizado_marzo_2022_0.pdf#page=25">
+                  2022 update
+                </a>{' '}
+                says 100% from renewables <em>or zero-emission sources</em>. The second figure
+                leaves the renewable share open. Reporting a 30-point increase would be misleading.
+              </p>
+              <p>
+                This prototype checks whether two targets count the same thing. It also includes a
+                small experiment on how well a language model checks English summaries of Spanish
+                policy statements.
+              </p>
+              <table class="results">
+                <caption>One model, two prompts, 12 statements</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Instructions</th>
+                    <th scope="col">False approvals</th>
+                    <th scope="col">False rejections</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Short</td>
+                    <td>0</td>
+                    <td>2</td>
+                  </tr>
+                  <tr>
+                    <td>Detailed</td>
+                    <td>4</td>
+                    <td>0</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="note">
+                Recorded runs of Qwen2.5 0.5B on examples written for this pilot. The reference
+                labels still need an independent review.
+              </p>
+              <div class="links">
+                <a href={projects.grid}>Open Target Check</a>
+                <a href="/target-check.zip" download>
+                  Code and data
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="byline">
+              <h3>Wattwise</h3>
+              <div>Solar cooling and project costs</div>
+              <span>Python, JavaScript</span>
+              <div class="finance">
+                <h5>30-year net present value</h5>
+                <output id="npv"></output>
+                <svg
+                  viewBox="0 0 300 156"
+                  role="img"
+                  aria-label="Cumulative discounted cash flow over 30 years"
+                >
+                  <path id="axis" stroke="#507377" stroke-dasharray="4 4" fill="none" />
+                  <path id="area" fill="#31bfad" opacity=".23" />
+                  <path id="flow" stroke-width="3.5" fill="none" />
+                  <circle id="tip" r="5" />
+                  <text x="2" y="151">
+                    Year 0
+                  </text>
+                  <text x="238" y="151">
+                    Year 30
+                  </text>
+                </svg>
+                <label for="cost">
+                  Price per kWh <output id="tariff"></output>
+                </label>
+                <input
+                  id="cost"
+                  type="range"
+                  min="10"
+                  max="90"
+                  value="35"
+                  aria-label="Electricity price in pence per kWh"
+                />
+                <div class="key">£45,000 upfront · £135 per year</div>
+              </div>
+            </div>
+            <div class="body">
+              <h4>When does solar cooling pay for itself?</h4>
+              <p>
+                My master’s thesis at Cranfield looked at using solar heat to run an absorption
+                chiller in Bauchi, Nigeria. My design could save an estimated 6,500 kWh per module
+                each year. The projected return over 30 years was negative.
+              </p>
+              <p>
+                What would the electricity it replaces have to cost? In a new calculation with a 5%
+                discount rate, the project breaks even at about £0.47 per kWh. Change the price,
+                installation cost or operating assumptions to see what makes the decision flip.
+              </p>
+              <div class="links">
+                <a href={projects.solar}>Compare two projects</a>
+                <a href="/solar-study.zip" download>
+                  Model and assumptions
+                </a>
+              </div>
+            </div>
+          </article>
+          <div class="extras">
+            <h3>Other experiments</h3>
+            <div>
+              <p>
+                <a href={projects.pair}>Paircheck</a> lets you compare two sets of responses before
+                seeing which system wrote each one. You can use your own CSV or JSONL files.
+              </p>
+              <p>
+                <a href={projects.match}>Cancha</a> is for the person organizing a football game in
+                a bilingual group chat. Paste a last-minute pitch change and check the updated time
+                and place before sharing it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="frame block" id="about">
+        <div class="index">
+          <h2>
+            How I got here<span class="dot">.</span>
+          </h2>
+        </div>
+        <div class="entry story">
+          <div class="byline">
+            <h3>Mexico City to Toronto</h3>
+            <span>Via Cranfield and Madrid</span>
+            <figure>
+              <img
+                src="/ricardo.jpg"
+                alt="Ricardo in a Cohere sweatshirt sitting with a corgi."
+                width="4032"
+                height="3024"
+                loading="lazy"
+              />
+              <figcaption>I’m on the right.</figcaption>
+            </figure>
+          </div>
+          <div class="body">
+            <p>
+              I studied industrial engineering at UNAM. At Siemens in Mexico I visited factories,
+              spent time with the distributed generation and digital grid teams and helped an
+              international team prepare a power generation bid. I got interested in how we generate
+              electricity, from conventional power plants to renewables.
+            </p>
+            <p>
+              In Mexico we talk a lot about how rich we are in natural resources. I wanted to do
+              something useful with that. I’d spent much of my life as a Scout, and the idea of
+              leaving the world a little better than I found it had stuck with me. Renewable energy
+              gave me a way to work on climate change as an engineer.
+            </p>
+            <p>
+              I went to England on a scholarship for an MSc in Renewable Energy at Cranfield
+              University, where I received the Best Thesis and Best Student awards. In Madrid, I
+              joined Global Factor as a Senior Energy Consultant. One project for the Inter-American
+              Development Bank looked at how electricity plans in Latin America lined up with
+              long-term climate goals.
+            </p>
+            <p>
+              When I decided to make Toronto home, I already knew what I wanted to learn next. In
+              almost every job I’d end up drawing a flowchart and looking for steps I could
+              automate. At Grupo Porvenir in Mexico, I’d mapped the collections process with the
+              people who did it every day. I wanted to be able to write the software, too.
+            </p>
+            <p>
+              That’s why I chose Information Technology Solutions at Humber. After my first semester
+              I joined Cohere’s first group of annotators. A few months later I was building tools
+              for the kind of work I’d been doing myself.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="frame">
+      <strong>Ricardo Hornedo</strong>
+      <a href={linkedin}>Connect on LinkedIn</a>
+      <a href={github}>GitHub</a>
+      <button id="print" type="button">
+        Print
+      </button>
+      <a href="#top">Back to top</a>
+    </footer>
+    <script is:inline src="/review.js"></script>
+    <script is:inline src="/solar.js"></script>
+    <script is:inline src="/jobs.js"></script>
+    <script is:inline src="/labs.js"></script>
+  </body>
+</html>

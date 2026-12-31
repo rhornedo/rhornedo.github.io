@@ -1,0 +1,56 @@
+<figure class="solar" aria-label="Solar elevation explorer">
+  <div class="plotTitle">
+    Solar elevation <span>Drag to rotate</span>
+  </div>
+  <canvas
+    id="yearPlot"
+    tabindex="0"
+    aria-label="Solar elevation over one year. Drag to rotate or use left and right arrow keys. Change the city or date below."
+  ></canvas>
+  <figcaption>
+    <div class="solarInfo">
+      <label class="city">
+        <select id="city" aria-label="Location">
+          <option value="43.65">Toronto</option>
+          <option value="19.43">Mexico City</option>
+          <option value="52.07">Cranfield</option>
+          <option value="40.42">Madrid</option>
+          <option value="10.31">Bauchi</option>
+        </select>
+      </label>
+      <span id="sunDate">Jun 21</span>
+      <span class="angle">
+        <output id="angle">69.8°</output> at solar noon
+      </span>
+    </div>
+    <div class="scrub">
+      <button id="motion" aria-label="Pause animation" type="button">
+        Ⅱ
+      </button>
+      <input id="day" aria-label="Day of year" type="range" min="1" max="365" value="172" />
+      <button
+        id="explain"
+        aria-expanded="false"
+        aria-controls="reading"
+        title="How to read this graph"
+        aria-label="How to read this graph"
+        type="button"
+      >
+        ?
+      </button>
+    </div>
+    <div id="reading" hidden>
+      Each curve is a day, from morning to evening. Its height is the Sun’s angle above the horizon.
+      The bright line traces the selected date. Drag the graph to rotate it, or pick another city.
+      Approximate{' '}
+      <a
+        href="https://courses.ems.psu.edu/eme812/library/book/export/html/2"
+        target="_blank"
+        rel="noopener"
+      >
+        solar geometry
+      </a>{' '}
+      in local solar time. Clouds and terrain are excluded.
+    </div>
+  </figcaption>
+</figure>

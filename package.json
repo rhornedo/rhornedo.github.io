@@ -1,0 +1,25 @@
+{
+  "name": "ricardo-hornedo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "pages": "astro build --outDir docs",
+    "preview": "astro preview",
+    "test": "node --test scripts/*.test.mjs",
+    "check": "tsc --noEmit",
+    "format": "prettier --write src/{components,pages,scripts,styles} scripts/*.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.2.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^7.1.2"
+  }
+}

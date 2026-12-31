@@ -1,0 +1,56 @@
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+const page = read('src/pages/index.astro')
+const components = page + read('src/components/Work.astro') + read('src/components/Sun.astro')
+const links = JSON.parse(read('src/data/projects.json'))
+test('four runnable projects, separate from employer work', () => {
+  const items = page.split('id="projects"')[1].split('id="about"')[0]
+  assert.deepEqual(links, {
+    grid: 'https://rhornedo.github.io/target-check/',
+    solar: 'https://rhornedo.github.io/wattwise/',
+    pair: 'https://rhornedo.github.io/paircheck/',
+    match: 'https://rhornedo.github.io/cancha/',
+  })
+  for (const key of Object.keys(links)) assert.ok(items.includes('projects.' + key))
+})
+test('canonical Toronto portfolio is always in English', () => {
+  assert.ok(page.includes('lang="en-CA"'))
+  assert.ok(!page.match(/lang="es"|data-t\b/))
+  assert.ok(!read('public/review.js').match(/localStorage|navigator\.language|URLSearchParams/))
+})
+test('local links resolve and the database sample uses synthetic rows', () => {
+  for (const [, id] of page.matchAll(/href="#([a-z]+)"/g))
+    assert.ok(components.includes('id="' + id + '"'), id)
+  assert.ok(page.includes('made-up products'))
+  assert.ok(read('public/score-review.sql').includes('CREATE TEMP VIEW decisions'))
+})
+
+test('All role topics are navigable and the two Cohere programmes stay separate', () => {
+  const jobs = JSON.parse(read('src/data/work.json'))
+  const topics = new Set(
+    jobs.flatMap((job) => job.experience.flatMap((item) => item[0].split(' '))),
+  )
+  assert.equal(jobs.length, 7)
+  assert.deepEqual([...topics].sort(), ['ai', 'data', 'energy', 'lead', 'tools'])
+  for (const topic of topics) assert.ok(components.includes("['" + topic + "',"))
+  assert.deepEqual(
+    jobs.flatMap((job) =>
+      job.experience.filter((x) => x[2].includes('23 batches')).map((x) => x[1]),
+    ),
+    ['Image search'],
+  )
+})
+test('displayed pilot errors agree with recorded model outputs', () => {
+  const rows = JSON.parse(read('src/data/claims.json'))
+  assert.equal(rows.length, 12)
+  for (const [key, falseYes, falseNo] of [
+    ['baseline', 0, 2],
+    ['candidate', 4, 0],
+  ]) {
+    const errors = rows.filter((row) => row[key] !== row.reference)
+    assert.equal(errors.filter((row) => row[key] === 'Supported').length, falseYes)
+    assert.equal(errors.filter((row) => row[key] === 'Review').length, falseNo)
+  }
+})

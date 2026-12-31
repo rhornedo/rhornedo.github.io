@@ -1,0 +1,188 @@
+[
+  {
+    "name": "Meta",
+    "role": "Data Analyst · via TEKsystems",
+    "dates": "2026–present",
+    "city": "Toronto",
+    "experience": [
+      [
+        "ai data",
+        "Multilingual evaluation",
+        "I check whether AI responses follow the instructions, get the facts right and sound natural to someone in Mexico. I document where they go wrong as part of research on multilingual, multimodal models."
+      ],
+      [
+        "ai data",
+        "Speech recognition",
+        "I recorded and transcribed speech for automatic speech recognition research. It’s a separate part of my work from evaluating written responses."
+      ],
+      [
+        "tools ai",
+        "Workflow automation",
+        "I built tools for the research work and automated recurring tasks using Meta’s internal AI tools and agents."
+      ]
+    ]
+  },
+  {
+    "name": "Walmart",
+    "role": "AI Data Quality Assurance Lead",
+    "dates": "2025–2026",
+    "city": "Mississauga",
+    "experience": [
+      [
+        "lead data ai",
+        "Building a quality program",
+        "I led more than 30 annotators on a classification program covering over 40 million products. I set the quality criteria, built reference datasets and worked with Data Science, BI and external teams on corrections."
+      ],
+      [
+        "tools lead",
+        "Tools for the team",
+        "I built a Streamlit app so my team could classify products. I also worked with Power Automate, Power Apps and SharePoint."
+      ],
+      [
+        "data lead",
+        "Defining product attributes",
+        "For roughly 800 attributes, I translated business definitions into guidance a reviewer could apply. That included where to look in the product data, what to exclude and how to handle edge cases."
+      ],
+      [
+        "ai data tools",
+        "Checking the quality of a label",
+        "I wrote SQL and Python checks in notebooks connected to BigQuery. I compared the latest label with agreement among three reviewers and among three model judges. Business analysts supplied the reference for unresolved human disagreements. I also used SQL to query Snowflake."
+      ]
+    ]
+  },
+  {
+    "name": "Cohere",
+    "role": "Lead Data Quality Specialist",
+    "dates": "2023–2025",
+    "city": "Toronto",
+    "experience": [
+      [
+        "tools ai data",
+        "Comparing language models",
+        "During my technical internship, I built a Python app we used daily to compare model responses on the same prompts. It combined direct checks and model scoring against a rubric. I used Streamlit, Flask and Firebase to show changes in accuracy and individual regressions."
+      ],
+      [
+        "data tools ai",
+        "Weekly training data deliveries",
+        "I retrieved JSON files from Google Cloud Storage and worked with Modelling on a Python validator using pandas and later Pydantic. I prepared separate samples for response preferences and supervised fine-tuning, then configured the review tasks."
+      ],
+      [
+        "lead data ai",
+        "Following up on disagreements",
+        "I tracked errors and ratings week by week across languages and STEM subjects. When our reviewers disagreed with a vendor, I checked the instructions and our own labels before asking for corrections. My findings informed the modelling team’s decisions on which data to use."
+      ],
+      [
+        "lead ai",
+        "Image search",
+        "I led annotation across 23 batches of image queries. I turned review findings into instructions for scoring relevance, legibility and whether a question could actually be answered from the image."
+      ],
+      [
+        "tools data",
+        "Automating reports",
+        "I used Apps Script edit triggers and scheduled jobs to automate evaluation and reporting. I also wrote formulas and scripts that pulled out specific disagreements to discuss with vendors."
+      ],
+      [
+        "lead ai",
+        "Growing the annotation team",
+        "I joined the first group of annotators, helped set up team routines and prioritized assignments. I helped train and onboard new reviewers and coordinated feedback with vendors."
+      ],
+      [
+        "ai",
+        "Safety testing",
+        "I reviewed adversarial prompts and helped communicate changes to the review instructions on multilingual AI safety projects."
+      ],
+      [
+        "tools ai",
+        "Mobile review",
+        "I contributed to a separate mobile project where teams could upload training data and swipe through individual examples to evaluate them."
+      ]
+    ]
+  },
+  {
+    "name": "Global Factor",
+    "role": "Senior Energy Consultant",
+    "dates": "2021–2022",
+    "city": "Madrid",
+    "experience": [
+      [
+        "energy data",
+        "Electricity planning",
+        "For an Inter-American Development Bank study, I compared national energy and electricity plans in Latin America with long-term decarbonization strategies. I also supported analysis of climate mitigation in The Bahamas for a World Bank engagement."
+      ],
+      [
+        "energy data",
+        "Emissions and scenarios",
+        "I calculated Scope 1, 2 and 3 emissions across consulting projects. My analytical work also included forecasting and modelling scenarios for the energy transition."
+      ],
+      [
+        "lead energy",
+        "Proposals and client work",
+        "I researched opportunities, negotiated scope with clients and wrote technical proposals. Some engagements involved wholesale electricity markets. I worked directly with clients through delivery and presented results in workshops."
+      ],
+      [
+        "lead",
+        "Bringing specialists onto a project",
+        "When the work called for expertise outside our team, I identified and approached specialists, checked their fit for the assignment and discussed their contribution to the proposal."
+      ]
+    ]
+  },
+  {
+    "name": "Grupo Porvenir",
+    "role": "Lead Project Manager",
+    "dates": "2018–2019",
+    "city": "Mexico City",
+    "experience": [
+      [
+        "lead tools data",
+        "From a flowchart to a system change",
+        "I mapped how collections staff handled their work, investigated where it broke down and turned those findings into system and reporting requirements. I coordinated implementation and testing and set up measures to monitor the changes."
+      ],
+      [
+        "lead",
+        "Changing the daily routine",
+        "I revised procedures and handoffs, prepared training materials and helped staff adopt the new process. I worked with Compliance on customer communications, personal data and controls for third parties."
+      ]
+    ]
+  },
+  {
+    "name": "Siemens",
+    "role": "Engineer Development Program A",
+    "dates": "2017–2018",
+    "city": "Mexico City",
+    "experience": [
+      [
+        "energy",
+        "Power generation and industrial systems",
+        "I visited factories, including the low-voltage plant in Monterrey. My rotations covered distributed generation, digital grids and factory automation. I also supported an international team preparing a power generation bid in Mexico."
+      ],
+      [
+        "data tools",
+        "Where was the equipment?",
+        "I reconciled physical inventory with the records for demonstration equipment across business units. I built and maintained the tracking database and reported gaps, losses and response times."
+      ],
+      [
+        "lead tools data",
+        "Choosing a tracking system",
+        "Our team compared four options using a weighted decision matrix. We presented our recommendation to directors and worked with IT on implementation. I helped standardize loans, transfers and returns and prepared training material."
+      ]
+    ]
+  },
+  {
+    "name": "Profuturo",
+    "role": "Earlier work",
+    "dates": "",
+    "city": "Mexico",
+    "experience": [
+      [
+        "tools",
+        "Client registration",
+        "I built an Excel and VBA application for new client registration."
+      ],
+      [
+        "data",
+        "Financial data",
+        "I also worked on financial data analysis at Profuturo."
+      ]
+    ]
+  }
+]
