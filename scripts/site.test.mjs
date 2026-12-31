@@ -64,3 +64,23 @@ test('Wattwise is the first standalone project, with a distinct thesis archive',
   assert.ok(work.includes('https://github.com/rhornedo/wattwise/blob/main/ANALYSIS.md'))
   assert.ok(work.includes('54 of 342 area profiles'))
 })
+
+test('Target Check opens subtitle review and keeps the policy experiment separate', () => {
+  const article = page.split('id="target-check"')[1].split('</article>')[0]
+  const [studio, archive] = article.split('<details class="tcPilot">')
+  assert.ok(studio.includes('href={projects.grid}'))
+  assert.ok(studio.includes('Paste a script'))
+  assert.ok(studio.includes("projects.grid + '#demo'"))
+  assert.ok(studio.includes('https://github.com/rhornedo/target-check/blob/main/ALIGNMENT.md'))
+  assert.match(studio, /100 synthetic[\s\S]*450 ms[\s\S]*2,091[\s\S]*<strong>81<\/strong>/)
+  for (const scene of ['ferry', 'boat', 'mark']) {
+    assert.ok(studio.includes('src="/target-' + scene + '.svg"'))
+    assert.match(read('public/target-' + scene + '.svg'), /<svg\b/)
+  }
+  assert.ok(archive.includes("projects.grid + 'policy/'"))
+  assert.ok(archive.includes('data-pilot'))
+  assert.ok(archive.includes('href="/target-check.zip"'))
+  for (const id of ['short', 'long', 'claimLine', 'resultLine']) {
+    assert.equal(page.split('id="' + id + '"').length, 2)
+  }
+})

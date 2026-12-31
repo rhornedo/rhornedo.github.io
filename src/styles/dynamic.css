@@ -976,3 +976,106 @@ h4 {
     print-color-adjust: exact;
   }
 }
+
+.byline .tcFrame {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 16/9;
+  border-radius: 13px;
+  overflow: hidden;
+  color: #132b3e;
+  background: #ffbb84;
+  text-decoration: none;
+  margin-bottom: 18px;
+  container-type: inline-size;
+}
+.tcLake,
+.tcBoat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tcTitle {
+  position: absolute;
+  top: 7%;
+  left: 4%;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font:
+    680 clamp(16px, 5.6cqw, 22px)/1 Plex,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.tcTitle img {
+  width: 7cqw;
+  height: auto;
+}
+.tcCaption {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #09283eef;
+  color: #fffdf7;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  padding: 0.38em 0.7em;
+  font:
+    430 clamp(12px, 4.2cqw, 16px)/1.2 Plex,
+    sans-serif;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+.tcCaption svg {
+  width: 1.15em;
+  align-self: center;
+}
+.tcCaption strong {
+  font-weight: 650;
+  color: #ffdf8d;
+}
+.tcCaption strong:last-child {
+  color: #ffac94;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tcBoat {
+    transition: transform 1.8s ease-in-out;
+  }
+  .tcFrame:is(:hover, :focus-visible) .tcBoat {
+    transform: translateX(18%);
+  }
+}
+.links .openTC {
+  background: var(--green);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+.links .openTC:hover {
+  background: #064044;
+  color: #fff;
+}
+.tcPilot {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font-size: 16px;
+}
+.tcPilot summary {
+  font-size: 16px;
+  text-decoration: none;
+}
+.tcPilot summary + p {
+  margin-top: 14px;
+}
+@media print {
+  .byline .tcFrame {
+    display: none;
+  }
+}

@@ -7,9 +7,11 @@ The first project is [Wattwise Ontario](https://rhornedo.github.io/wattwise/), a
 | Project | Try it | Source |
 | --- | --- | --- |
 | Wattwise Ontario | [Compare three plans and test overnight charging](https://rhornedo.github.io/wattwise/) | [Data pipeline and planner](https://github.com/rhornedo/wattwise) |
-| Target Check | [Compare Chile’s electricity targets](https://rhornedo.github.io/target-check/) | [Python study and browser tool](https://github.com/rhornedo/target-check) |
+| Target Check | [Create subtitles from ordinary text and compare translations](https://rhornedo.github.io/target-check/) | [Go, WebAssembly and React](https://github.com/rhornedo/target-check) |
 | Paircheck | [Score model responses blind](https://rhornedo.github.io/paircheck/) | [Review tool and test cases](https://github.com/rhornedo/paircheck) |
 | Cancha | [Update a pickup game](https://rhornedo.github.io/cancha/) | [Bilingual scheduling rules](https://github.com/rhornedo/cancha) |
+
+The [subtitle timing test](https://github.com/rhornedo/target-check/blob/main/ALIGNMENT.md) compares two matching methods on 100 synthetic pairs per condition. The earlier [Chile policy experiment](https://rhornedo.github.io/target-check/policy/) and [Python files](public/target-check.zip) are available in a separate section under Target Check.
 
 ## Local use
 

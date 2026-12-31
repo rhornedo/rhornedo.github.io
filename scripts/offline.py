@@ -17,8 +17,11 @@ for key,dirname in apps.items():
         repo = root.parent / dirname
     shutil.copytree(repo / 'docs', out / 'tools' / key, dirs_exist_ok=True)
     assert links[key] in page
-    if key == 'solar':
-        page = page.replace(links[key]+'investment/', './tools/solar/investment/index.html')
+    # Resolve nested projects before rewriting their shared URL prefix.
+    archive = {'solar': 'investment', 'grid': 'policy'}.get(key)
+    if archive:
+        assert (repo / 'docs' / archive / 'index.html').is_file()
+        page = page.replace(links[key] + archive + '/', f'./tools/{key}/{archive}/index.html')
     page = page.replace(links[key],f'./tools/{key}/index.html')
 page = re.sub(r'(href|src)="/(?!/)',r'\1="./',page)
 (out / 'index.html').write_text(page)

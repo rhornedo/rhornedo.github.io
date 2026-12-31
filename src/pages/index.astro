@@ -164,9 +164,10 @@ const illustrations = [
                 catch with Ultra-Low Overnight is what you pay to cook dinner at 6 pm on a weekday.
               </p>
               <p>
-                Try M5V in Toronto. For the area’s average Time-of-Use profile, Tiered comes out
-                ahead. Add 10 kWh of EV charging a day and the answer depends on when you plug in.
-                At 85% overnight, Time-of-Use wins. At 90%, Ultra-Low Overnight does.
+                Enter the first three characters of your postal code or try M5V in Toronto. No bill
+                or file needed. For M5V’s average Time-of-Use profile, Tiered comes out ahead. Add
+                10 kWh of EV charging a day and the answer depends on when you plug in. At 85%
+                overnight, Time-of-Use wins. At 90%, Ultra-Low Overnight does.
               </p>
               <p>
                 The tricky part was deciding which data to trust. The number of homes in the public
@@ -189,90 +190,153 @@ const illustrations = [
               </div>
             </div>
           </article>
-          <article class="entry">
+          <article class="entry" id="target-check">
             <div class="byline">
+              <a
+                class="tcFrame"
+                href={projects.grid + '#demo'}
+                aria-label="Open the Target Check ferry demo"
+              >
+                <img
+                  class="tcLake"
+                  src="/target-ferry.svg"
+                  width="960"
+                  height="540"
+                  alt=""
+                  loading="lazy"
+                />
+                <img
+                  class="tcBoat"
+                  src="/target-boat.svg"
+                  width="960"
+                  height="540"
+                  alt=""
+                  loading="lazy"
+                />
+                <strong class="tcTitle">
+                  <img src="/target-mark.svg" width="26" height="26" alt="" />
+                  Target Check
+                </strong>
+                <b class="tcCaption">
+                  English <strong>15 min</strong>
+                  <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+                    <path d="M1 6h15m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                  Spanish <strong>50 min</strong>
+                </b>
+              </a>
               <h3>Target Check</h3>
-              <div>Energy policy and model evaluation</div>
-              <span>Python, llama.cpp, JavaScript</span>
-              <div class="trial" data-pilot>
-                <h5>Review the 12 claims</h5>
-                <div class="runpick">
-                  <button id="short" aria-pressed="false">
-                    Short prompt
-                  </button>
-                  <button id="long" aria-pressed="true">
-                    Detailed
-                  </button>
-                </div>
-                <div class="matrix">
-                  {claims.map((r, i) => (
-                    <button
-                      data-brief={r.baseline}
-                      data-long={r.candidate}
-                      data-ref={r.reference}
-                      data-claim={r.prompt}
-                      aria-label={'Claim ' + (i + 1)}
-                    >
-                      {i + 1}
-                    </button>
-                  ))}
-                </div>
-                <div class="key">Teal = match · Red = error</div>
-                <p id="claimLine"></p>
-                <p id="resultLine"></p>
-              </div>
+              <div>Subtitle review and machine learning</div>
+              <span>Go, WebAssembly, React</span>
             </div>
             <div class="body">
-              <h4>Did Chile raise its target by 30 points?</h4>
+              <h4>How did 15 minutes turn into 50?</h4>
               <p>
-                Chile’s{' '}
-                <a href="https://www.energia.gob.cl/sites/default/files/energia_2050_-_politica_energetica_de_chile.pdf#page=111">
-                  2015 policy
-                </a>{' '}
-                set a minimum of 70% renewable electricity for 2050. The{' '}
-                <a href="https://www.energia.gob.cl/sites/default/files/documentos/pen_2050_-_actualizado_marzo_2022_0.pdf#page=25">
-                  2022 update
-                </a>{' '}
-                says 100% from renewables <em>or zero-emission sources</em>. The second figure
-                leaves the renewable share open. Reporting a 30-point increase would be misleading.
+                I gave the family in my demo 15 minutes to catch the last ferry. The Spanish
+                subtitles give them 50. Both lines sound perfectly natural until you put them side
+                by side.
               </p>
               <p>
-                This prototype checks whether two targets count the same thing. It also includes a
-                small experiment on how well a language model checks English summaries of Spanish
-                policy statements.
+                Paste a script to make timed captions. Tap along as you read to set the timing, then
+                download subtitles or an animated GIF. If you already have subtitles, you can
+                compare a translation with the original. A character trigram classifier flags
+                unexpected switches between English, Spanish and French and skips uncertain lines.
               </p>
-              <table class="results">
-                <caption>One model, two prompts, 12 statements</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Instructions</th>
-                    <th scope="col">False approvals</th>
-                    <th scope="col">False rejections</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Short</td>
-                    <td>0</td>
-                    <td>2</td>
-                  </tr>
-                  <tr>
-                    <td>Detailed</td>
-                    <td>4</td>
-                    <td>0</td>
-                  </tr>
-                </tbody>
-              </table>
-              <p class="note">
-                Recorded runs of Qwen2.5 0.5B on examples written for this pilot. The reference
-                labels still need an independent review.
+              <p>
+                One English caption can become two in Spanish. I tested 100 synthetic track pairs
+                with up to 450 ms of timing variation. Matching captions one to one produced 2,091
+                false reports of missing or extra lines. Grouping them by their time on screen
+                brought that down to <strong>81</strong>.
               </p>
               <div class="links">
-                <a href={projects.grid}>Open Target Check</a>
-                <a href="/target-check.zip" download>
-                  Code and data
+                <a class="openTC" href={projects.grid}>
+                  Make captions ↗
                 </a>
+                <a href={projects.grid + '#demo'}>Try the ferry demo</a>
+                <a href="https://github.com/rhornedo/target-check/blob/main/ALIGNMENT.md">
+                  See the timing test
+                </a>
+                <a href="https://github.com/rhornedo/target-check">Code and tests</a>
               </div>
+              <details class="tcPilot">
+                <summary>Earlier experiment · Did Chile raise its target by 30 points?</summary>
+                <p>
+                  Chile’s{' '}
+                  <a href="https://www.energia.gob.cl/sites/default/files/energia_2050_-_politica_energetica_de_chile.pdf#page=111">
+                    2015 policy
+                  </a>{' '}
+                  set a minimum of 70% renewable electricity for 2050. The{' '}
+                  <a href="https://www.energia.gob.cl/sites/default/files/documentos/pen_2050_-_actualizado_marzo_2022_0.pdf#page=25">
+                    2022 update
+                  </a>{' '}
+                  says 100% from renewables <em>or zero-emission sources</em>. The second figure
+                  leaves the renewable share open. Reporting a 30-point increase would be
+                  misleading.
+                </p>
+                <p>
+                  In this earlier project I tested how well a small language model could check
+                  English summaries of Spanish policy statements using two different prompts.
+                </p>
+                <div class="trial" data-pilot>
+                  <h5>Review the 12 claims</h5>
+                  <div class="runpick">
+                    <button id="short" aria-pressed="false">
+                      Short prompt
+                    </button>
+                    <button id="long" aria-pressed="true">
+                      Detailed
+                    </button>
+                  </div>
+                  <div class="matrix">
+                    {claims.map((r, i) => (
+                      <button
+                        data-brief={r.baseline}
+                        data-long={r.candidate}
+                        data-ref={r.reference}
+                        data-claim={r.prompt}
+                        aria-label={'Claim ' + (i + 1)}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
+                  </div>
+                  <div class="key">Teal = match · Red = error</div>
+                  <p id="claimLine"></p>
+                  <p id="resultLine" aria-live="polite"></p>
+                </div>
+                <table class="results">
+                  <caption>One model, two prompts, 12 statements</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Instructions</th>
+                      <th scope="col">False approvals</th>
+                      <th scope="col">False rejections</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Short</td>
+                      <td>0</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td>Detailed</td>
+                      <td>4</td>
+                      <td>0</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="note">
+                  Recorded runs of Qwen2.5 0.5B on examples written for this pilot. The reference
+                  labels still need an independent review.
+                </p>
+                <div class="links">
+                  <a href={projects.grid + 'policy/'}>Open the Chile experiment</a>
+                  <a href="/target-check.zip" download>
+                    Python code and data
+                  </a>
+                </div>
+              </details>
             </div>
           </article>
           <article class="entry">
