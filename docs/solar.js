@@ -50,14 +50,15 @@
     if (!w) return
     ctx.clearRect(0, 0, w, h)
     const n = Math.round(day)
-    const display = n + '-' + lat.toFixed(1)
+    const noon = elevation(lat, n, 12).toFixed(1) + '°'
+    const display = n + '-' + noon
     if (display !== displayed) {
       displayed = display
       $('day').value = n
       const date = format.format(new Date(Date.UTC(2025, 0, n)))
       $('day').setAttribute('aria-valuetext', date)
       $('sunDate').textContent = date
-      $('angle').textContent = elevation(lat, n, 12).toFixed(1) + '°'
+      $('angle').textContent = noon
       $('day').style.setProperty('--fill', ((n - 1) / 364) * 100 + '%')
     }
     const yaw = angle + 0.115 * sin(t * 0.55),
@@ -100,7 +101,7 @@
     const ycount = 58,
       xcount = 76
     const dates = Array.from({ length: ycount + 1 }, (_, i) => 1 + (364 * i) / ycount)
-    dates.push(day)
+    dates.push(n)
     dates.sort((a, b) => (a - b) * (c < 0 ? -1 : 1))
     const path = (points) => {
       ctx.beginPath()
@@ -139,7 +140,7 @@
         }
         ctx.stroke()
       }
-      if (d === day) highlight = row
+      if (d === n) highlight = row
       previous = row
     }
     if (highlight) {
@@ -168,7 +169,7 @@
       ctx.font = '600 ' + max(12, w / 46) + 'px Plex, sans-serif'
       ctx.textAlign = 'center'
       ctx.fillStyle = '#033641'
-      ctx.fillText(elevation(lat, day, 12).toFixed(1) + '°', x, y - offset - 6)
+      ctx.fillText(noon, x, y - offset - 6)
     }
   }
   function size() {
