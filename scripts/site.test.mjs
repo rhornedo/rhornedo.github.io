@@ -54,3 +54,13 @@ test('displayed pilot errors agree with recorded model outputs', () => {
     assert.equal(errors.filter((row) => row[key] === 'Review').length, falseNo)
   }
 })
+
+test('Wattwise is the first standalone project, with a distinct thesis archive', () => {
+  const work = page.split('id="projects"')[1].split('id="about"')[0]
+  assert.ok(work.indexOf('href={projects.solar}') >= 0)
+  assert.ok(work.indexOf('href={projects.solar}') < work.indexOf('href={projects.grid}'))
+  assert.ok(work.includes("projects.solar + 'investment/'"))
+  assert.ok(work.includes('342 postal areas'))
+  assert.ok(work.includes('https://github.com/rhornedo/wattwise/blob/main/ANALYSIS.md'))
+  assert.ok(work.includes('54 of 342 area profiles'))
+})

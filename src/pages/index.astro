@@ -142,9 +142,53 @@ const illustrations = [
             </h2>
             <span>Energy and data</span>
           </div>
-          <p class="lead">
-            I worked in energy before I worked in AI. In my own time, I’m putting the two together.
-          </p>
+          <p class="lead">Would you switch electricity plans if you bought an EV?</p>
+          <article class="entry" id="wattwise">
+            <div class="byline">
+              <a class="wwMark" href={projects.solar} aria-label="Open Wattwise Ontario">
+                <strong>
+                  <img src="/wattwise-mark.svg" width="34" height="34" alt="" />
+                  Wattwise
+                </strong>
+                <img class="wwCity" src="/wattwise-shore.svg" alt="" width="620" height="224" />
+              </a>
+              <h3>Wattwise Ontario</h3>
+              <div>Residential electricity plans</div>
+              <span>Python, DuckDB, SQL, TypeScript</span>
+            </div>
+            <div class="body">
+              <h4>Overnight pricing won in just 54 of 342 area profiles.</h4>
+              <p>
+                I added 10 kWh of EV charging every night to a year of electricity use in each area,
+                all between 11 pm and 7 am. Even then, Time-of-Use cost less in the other 288. The
+                catch with Ultra-Low Overnight is what you pay to cook dinner at 6 pm on a weekday.
+              </p>
+              <p>
+                Try M5V in Toronto. For the area’s average Time-of-Use profile, Tiered comes out
+                ahead. Add 10 kWh of EV charging a day and the answer depends on when you plug in.
+                At 85% overnight, Time-of-Use wins. At 90%, Ultra-Low Overnight does.
+              </p>
+              <p>
+                The tricky part was deciding which data to trust. The number of homes in the public
+                reports changes from hour to hour. I divided each hour’s consumption by its own
+                count and kept 342 postal areas with a complete year. If you load your own meter
+                file, the checks run on your device and explain any excluded months.
+              </p>
+              <p class="note">
+                October 2025 to September 2026 usage at November 2026 rates. These estimates cover
+                electricity charges only.
+              </p>
+              <div class="links">
+                <a class="openWW" href={projects.solar}>
+                  Open Wattwise ↗
+                </a>
+                <a href="https://github.com/rhornedo/wattwise/blob/main/ANALYSIS.md">
+                  Read the study
+                </a>
+                <a href="https://github.com/rhornedo/wattwise">Code and data</a>
+              </div>
+            </div>
+          </article>
           <article class="entry">
             <div class="byline">
               <h3>Target Check</h3>
@@ -233,7 +277,7 @@ const illustrations = [
           </article>
           <article class="entry">
             <div class="byline">
-              <h3>Wattwise</h3>
+              <h3>Solar cooling in Bauchi</h3>
               <div>Solar cooling and project costs</div>
               <span>Python, JavaScript</span>
               <div class="finance">
@@ -282,7 +326,7 @@ const illustrations = [
                 installation cost or operating assumptions to see what makes the decision flip.
               </p>
               <div class="links">
-                <a href={projects.solar}>Compare two projects</a>
+                <a href={projects.solar + 'investment/'}>Compare two projects</a>
                 <a href="/solar-study.zip" download>
                   Model and assumptions
                 </a>

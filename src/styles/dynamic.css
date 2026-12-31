@@ -932,3 +932,47 @@ h4 {
     display: none;
   }
 }
+
+.byline .wwMark {
+  display: block;
+  color: #fff;
+  background: #2448ed;
+  border-radius: 13px;
+  padding: 22px 0 0;
+  overflow: hidden;
+  margin-bottom: 18px;
+  text-decoration: none;
+  max-width: 380px;
+}
+.wwMark strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font:
+    650 27px/1 Plex,
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 0 15px;
+}
+.wwMark .wwCity {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 7px;
+}
+.links .openWW {
+  background: var(--green);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+.links .openWW:hover {
+  background: #064044;
+  color: #fff;
+}
+@media print {
+  .wwMark {
+    print-color-adjust: exact;
+  }
+}

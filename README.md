@@ -2,12 +2,12 @@
 
 [Portfolio](https://rhornedo.github.io/) · Toronto, Canada
 
-A duplicate row changes a reviewer’s score. A few words in an energy policy change what a target actually measures. These are two problems you can try on my site. The SQL example uses fictional product data. Each project below runs in its own repository.
+The first project is [Wattwise Ontario](https://rhornedo.github.io/wattwise/), a standalone residential electricity planner. My [solar cooling case study](https://rhornedo.github.io/wattwise/investment/) is available separately. The portfolio also includes a SQLite example with fictional product data.
 
 | Project | Try it | Source |
 | --- | --- | --- |
+| Wattwise Ontario | [Compare three plans and test overnight charging](https://rhornedo.github.io/wattwise/) | [Data pipeline and planner](https://github.com/rhornedo/wattwise) |
 | Target Check | [Compare Chile’s electricity targets](https://rhornedo.github.io/target-check/) | [Python study and browser tool](https://github.com/rhornedo/target-check) |
-| Wattwise | [Find the break-even price for solar cooling](https://rhornedo.github.io/wattwise/) | [Engineering model](https://github.com/rhornedo/wattwise) |
 | Paircheck | [Score model responses blind](https://rhornedo.github.io/paircheck/) | [Review tool and test cases](https://github.com/rhornedo/paircheck) |
 | Cancha | [Update a pickup game](https://rhornedo.github.io/cancha/) | [Bilingual scheduling rules](https://github.com/rhornedo/cancha) |
 

@@ -17,6 +17,8 @@ for key,dirname in apps.items():
         repo = root.parent / dirname
     shutil.copytree(repo / 'docs', out / 'tools' / key, dirs_exist_ok=True)
     assert links[key] in page
+    if key == 'solar':
+        page = page.replace(links[key]+'investment/', './tools/solar/investment/index.html')
     page = page.replace(links[key],f'./tools/{key}/index.html')
 page = re.sub(r'(href|src)="/(?!/)',r'\1="./',page)
 (out / 'index.html').write_text(page)
