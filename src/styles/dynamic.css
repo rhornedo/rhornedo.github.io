@@ -385,6 +385,7 @@ h2 {
   color: #153b40;
 }
 .personal {
+  padding-top: 0;
   background: #d9f6eb;
 }
 .personal .entry,

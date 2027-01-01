@@ -1,0 +1,384 @@
+---
+import projects from '../data/projects.json'
+import examples from '../data/examples.json'
+const rates = examples.cad.map((rows) => rows.map((row) => Number(row[1])))
+const max = Math.max(...rates.flat().map(Math.abs))
+const x = (i: number, n: number) => 5 + (390 * i) / (n - 1)
+const y = (d: number) => 48 - (d * 43) / max
+const sy = (d: number) => 92 - (84 * d) / 36000
+const path = (series: number[]) =>
+  series
+    .map((d, i) => (i ? 'L' : 'M') + x(i, series.length).toFixed(1) + ' ' + sy(d).toFixed(1))
+    .join('')
+---
+
+<div class="featured">
+  <article id="back-in-cad">
+    <h3>
+      <a href={projects.cad}>
+        Back in CAD <span aria-hidden="true">↗</span>
+      </a>
+    </h3>
+    <p>
+      Would I earn more on C$10,000 in the US? I compared 4.797% in US dollars with 3.16% in Canada,
+      then replayed past exchange rates.
+    </p>
+    <section class="example dollar" aria-label="Currency conversion example">
+      <div class="controls">
+        <strong>FX fee each way</strong>
+        <div role="group" aria-label="Conversion fee each way">
+          <button type="button" aria-pressed="true">
+            1%
+          </button>
+          <button type="button" aria-pressed="false">
+            0.2%
+          </button>
+        </div>
+      </div>
+      <div aria-live="polite">
+        {rates.map((series, i) => (
+          <div class="result" hidden={i !== 0}>
+            <div class="scoreline">
+              <b>
+                {series.filter((v) => v > 0).length} / {series.length}
+              </b>{' '}
+              periods ahead of Canada
+            </div>
+            <svg
+              viewBox="0 0 400 96"
+              role="img"
+              aria-label="Extra Canadian dollars per period. Bars below zero favour Canada."
+            >
+              <path d="M0 48H400" stroke="currentColor" opacity=".5" />
+              {series.map((d, j) => (
+                <rect
+                  x={x(j, series.length) - 1.45}
+                  y={Math.min(48, y(d))}
+                  width="2.9"
+                  height={Math.abs(48 - y(d))}
+                  fill={d > 0 ? '#73efcb' : '#ff7863'}
+                />
+              ))}
+            </svg>
+            <div class="axis">
+              <span>Jan 2017</span>
+              <span>Period start</span>
+              <span>Dec 2025</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    <p class="context">
+      Each bar shows the difference after fees, before tax. The 364-day periods overlap. I also
+      tested whether a model could beat a flat exchange rate.
+    </p>
+    <div class="actions">
+      <a href={projects.cad}>Compare investments ↗</a>
+      <a href="https://github.com/rhornedo/back-in-cad/blob/main/benchmark.md">Model results</a>
+    </div>
+  </article>
+  <article id="two-more-hours">
+    <h3>
+      <a href={projects.battery}>
+        Two more hours? <span aria-hidden="true">↗</span>
+      </a>
+    </h3>
+    <p>
+      Could a four-hour battery earn enough to pay for two extra hours of storage? I simulated a
+      year of trading at the same 1 MW power limit.
+    </p>
+    <section class="example storage" aria-label="New South Wales battery example">
+      <div class="controls">
+        <strong>Best day</strong>
+        <div role="group" aria-label="Include the best day in New South Wales">
+          <button type="button" aria-pressed="true">
+            Include
+          </button>
+          <button type="button" aria-pressed="false">
+            Skip
+          </button>
+        </div>
+      </div>
+      <div aria-live="polite">
+        {examples.storage.map((series, i) => (
+          <div class="result" hidden={i !== 0}>
+            <div class="scoreline">
+              <b>
+                {i ? '−' : '+'}A$
+                {Math.abs(series[series.length - 1] - 30000).toLocaleString('en-CA')}
+              </b>{' '}
+              after upgrade cost
+            </div>
+            <svg
+              viewBox="0 0 400 96"
+              role="img"
+              aria-label="Cumulative extra trading margin. The dashed line marks the annual A$30,000 upgrade cost."
+            >
+              <path d={path(series) + 'L395 94H5Z'} fill="#f32a14" opacity=".09" />
+              <path
+                d={'M0 ' + sy(30000) + 'H400'}
+                stroke="currentColor"
+                stroke-dasharray="5 4"
+                opacity=".65"
+              />
+              <path
+                d={path(series)}
+                fill="none"
+                stroke="#e2070a"
+                stroke-width="2"
+                stroke-linejoin="round"
+                pathLength="1"
+                class="trace"
+              />
+              <circle cx="395" cy={sy(series[series.length - 1])} r="4" fill="#e2070a" />
+            </svg>
+            <div class="axis">
+              <span>Dec 2025</span>
+              <span>Extra margin</span>
+              <span>Nov 2026</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    <p class="context">
+      The dashed line is an example A$30,000 annual upgrade cost in New South Wales. Skip 10 January
+      to see how much depended on one day.
+    </p>
+    <div class="actions">
+      <a href={projects.battery}>Test an upgrade ↗</a>
+      <a href="https://github.com/rhornedo/two-more-hours/blob/main/Research.md">Read the study</a>
+    </div>
+  </article>
+</div>
+<script is:inline>
+  for (const preview of document.querySelectorAll('.featured .example')) {
+    const choices = preview.querySelectorAll('button')
+    const charts = preview.querySelectorAll('.result')
+    choices.forEach((choice, i) =>
+      choice.addEventListener('click', () => {
+        choices.forEach((node, j) => node.setAttribute('aria-pressed', String(i === j)))
+        charts.forEach((node, j) => (node.hidden = i !== j))
+      }),
+    )
+  }
+</script>
+<style>
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 4vw, 68px);
+    margin: 29px 0 36px;
+    padding: 32px 0 44px;
+    border-block: 1px solid var(--line);
+  }
+  article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    row-gap: 16px;
+    align-items: start;
+  }
+  h3 a {
+    font:
+      640 clamp(29px, 3vw, 42px)/1.12 Space,
+      sans-serif;
+    color: var(--navy);
+    letter-spacing: -0.055em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    gap: 8px;
+  }
+  h3 span {
+    font:
+      400 27px/1 Plex,
+      sans-serif;
+    color: var(--green);
+  }
+  h3 a:hover,
+  h3 a:hover span {
+    color: #ba1512;
+  }
+  p {
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.47;
+    letter-spacing: -0.012em;
+    color: #233c3b;
+  }
+  .example {
+    border-radius: 15px;
+    padding: clamp(15px, 2vw, 26px);
+    align-self: stretch;
+  }
+  .dollar {
+    color: #fffdf7;
+    background: #052f39;
+    --toggle: #77efce;
+    --active: #052f39;
+  }
+  .storage {
+    background: #fffdf7;
+    --toggle: #d10d0e;
+    --active: white;
+  }
+  .controls,
+  .controls div,
+  .axis,
+  .scoreline,
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .controls,
+  .axis {
+    justify-content: space-between;
+  }
+  .controls div {
+    gap: 4px;
+  }
+  .controls strong {
+    font-size: 15px;
+    font-weight: 540;
+  }
+  button {
+    font-size: 14px;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding: 6px 13px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  button[aria-pressed='true'] {
+    color: var(--active);
+    background: var(--toggle);
+    border-color: var(--toggle);
+  }
+  button:hover {
+    box-shadow: 0 0 0 1px var(--toggle);
+  }
+  .scoreline {
+    margin: 16px 0 13px;
+    align-items: baseline;
+    font-size: 14px;
+    line-height: 1.23;
+    gap: 4px 10px;
+  }
+  .scoreline b {
+    font:
+      600 clamp(31px, 3.3vw, 49px)/1.05 Space,
+      sans-serif;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .axis {
+    font:
+      500 12px/1.4 'SFMono-Regular',
+      Menlo,
+      monospace;
+    margin-top: 9px;
+    opacity: 0.83;
+  }
+  .context {
+    font-size: 16px;
+    color: #29484b;
+  }
+  .actions {
+    gap: 12px 22px;
+    font-size: 16px;
+    align-self: end;
+  }
+  .actions a:first-child {
+    background: var(--navy);
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    padding: 11px 16px;
+  }
+  .actions a:first-child:hover {
+    background: var(--green);
+  }
+  @media (max-width: 800px) {
+    .featured {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding: 25px 0 34px;
+      margin-top: 19px;
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h3,
+    .actions {
+      width: 100%;
+    }
+    .actions {
+      font-size: 15px;
+      gap: 14px;
+    }
+    .actions a:first-child {
+      padding: 10px 12px;
+    }
+    .axis {
+      font-size: 11px;
+    }
+  }
+  @media (max-width: 380px) {
+    .controls strong,
+    .scoreline {
+      font-size: 13px;
+    }
+    button {
+      padding: 6px 9px;
+    }
+    .axis {
+      font-size: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .trace {
+      stroke-dasharray: 1;
+      animation: draw 0.48s ease-out both;
+    }
+    rect {
+      transform-origin: center;
+      animation: grow 0.34s ease-out both;
+    }
+    @keyframes draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes grow {
+      from {
+        transform: scaleY(0.05);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+  }
+  @media print {
+    .example {
+      print-color-adjust: exact;
+    }
+    .featured {
+      break-inside: avoid;
+    }
+  }
+</style>

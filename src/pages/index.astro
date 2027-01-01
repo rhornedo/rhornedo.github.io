@@ -2,6 +2,7 @@
 import projects from '../data/projects.json'
 import '../styles/story.css'
 import '../styles/dynamic.css'
+import Featured from '../components/Featured.astro'
 import Sun from '../components/Sun.astro'
 import Work from '../components/Work.astro'
 import claims from '../data/claims.json'
@@ -24,7 +25,7 @@ const illustrations = [
     <title>Ricardo Hornedo | Engineering, data and AI · Toronto</title>
     <meta
       name="description"
-      content="Ricardo Hornedo, industrial engineer in Toronto. AI evaluation and data quality work at Cohere, Walmart and Meta, plus independent projects in renewable energy."
+      content="Ricardo Hornedo, industrial engineer in Toronto. AI evaluation and data quality work at Cohere, Walmart and Meta, plus independent tools for cross-border investing and battery storage."
     />
     <meta name="author" content="Ricardo Hornedo" />
     <link rel="canonical" href="https://rhornedo.github.io/" />
@@ -140,8 +141,9 @@ const illustrations = [
             <h2>
               Personal projects<span class="dot">.</span>
             </h2>
-            <span>Energy and data</span>
+            <span>Finance, energy and data</span>
           </div>
+          <Featured />
           <p class="lead">Would you switch electricity plans if you bought an EV?</p>
           <article class="entry" id="wattwise">
             <div class="byline">

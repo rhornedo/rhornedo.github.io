@@ -1,4 +1,4 @@
-"""Export the portfolio and four standalone apps for offline review."""
+"""Export the portfolio and six standalone apps for offline review."""
 from pathlib import Path
 import json
 import re
@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 source = root / 'dist'
 out = root.parent / 'Offline preview'
 links = json.loads((root / 'src/data/projects.json').read_text())
-apps = {'grid':'energy-claims','pair':'meal-edit-evals','solar':'solar-cooling','match':'matchday-voice'}
+apps = {'cad':'Back-in-CAD','battery':'Research/Battery-duration','grid':'energy-claims','pair':'meal-edit-evals','solar':'solar-cooling','match':'matchday-voice'}
 shutil.copytree(source, out, dirs_exist_ok=True)
 page = (source / 'index.html').read_text()
 for key,dirname in apps.items():

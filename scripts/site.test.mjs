@@ -5,9 +5,17 @@ const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf
 const page = read('src/pages/index.astro')
 const components = page + read('src/components/Work.astro') + read('src/components/Sun.astro')
 const links = JSON.parse(read('src/data/projects.json'))
-test('four runnable projects, separate from employer work', () => {
-  const items = page.split('id="projects"')[1].split('id="about"')[0]
+const featured = read('src/components/Featured.astro')
+test('six runnable projects, separate from employer work', () => {
+  const items = page
+    .split('id="projects"')[1]
+    .split('id="about"')[0]
+    .replace('<Featured />', featured)
+  assert.ok(items.indexOf('projects.cad') < items.indexOf('projects.battery'))
+  assert.ok(items.indexOf('projects.battery') < items.indexOf('projects.solar'))
   assert.deepEqual(links, {
+    cad: 'https://rhornedo.github.io/back-in-cad/',
+    battery: 'https://rhornedo.github.io/two-more-hours/',
     grid: 'https://rhornedo.github.io/target-check/',
     solar: 'https://rhornedo.github.io/wattwise/',
     pair: 'https://rhornedo.github.io/paircheck/',
@@ -55,7 +63,7 @@ test('displayed pilot errors agree with recorded model outputs', () => {
   }
 })
 
-test('Wattwise is the first standalone project, with a distinct thesis archive', () => {
+test('Wattwise precedes Target Check and keeps a distinct thesis archive', () => {
   const work = page.split('id="projects"')[1].split('id="about"')[0]
   assert.ok(work.indexOf('href={projects.solar}') >= 0)
   assert.ok(work.indexOf('href={projects.solar}') < work.indexOf('href={projects.grid}'))
@@ -83,4 +91,25 @@ test('Target Check opens subtitle review and keeps the policy experiment separat
   for (const id of ['short', 'long', 'claimLine', 'resultLine']) {
     assert.equal(page.split('id="' + id + '"').length, 2)
   }
+})
+test('preview results match the USD stress test and the one-day NSW sensitivity', () => {
+  const { cad, storage } = JSON.parse(read('src/data/examples.json'))
+  assert.deepEqual(
+    cad.map((rows) => rows.length),
+    [94, 94],
+  )
+  assert.deepEqual(
+    cad.map((rows) => rows.filter(([, amount]) => amount > 0).length),
+    [59, 70],
+  )
+  assert.deepEqual(
+    storage.map((rows) => rows.length),
+    [365, 365],
+  )
+  assert.deepEqual(
+    storage.map((rows) => rows.at(-1) - 30000),
+    [5219, -1104],
+  )
+  assert.equal(storage[0][39], storage[1][39])
+  assert.equal(Math.round(storage[0][40] - storage[1][40]), 6323)
 })
